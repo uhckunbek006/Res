@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  role      String   @default("USER") // USER or ADMIN
+  name      String?
+  bookings  Booking[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Booking {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  date      String
+  time      String
+  guests    Int
+  status    String   @default("PENDING") // PENDING, CONFIRMED, CANCELLED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MenuItem {
+  id          String   @id @default(uuid())
+  category    String   // e.g., "starters", "mains", "desserts", "drinks"
+  nameRu      String
+  nameKy      String
+  nameEn      String
+  descRu      String
+  descKy      String
+  descEn      String
+  price       Float
+  imageUrl    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Chef {
+  id        String   @id @default(uuid())
+  nameRu    String
+  nameKy    String
+  nameEn    String
+  roleRu    String
+  roleKy    String
+  roleEn    String
+  bioRu     String
+  bioKy     String
+  bioEn     String
+  imageUrl  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
